@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabbed Website</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: #0f1a30;
+        --text: #e8eefc;
+        --muted: #a9b6d3;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #7aa2ff;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: radial-gradient(1000px 600px at 20% 0%, rgba(122,162,255,.25), transparent 50%),
+                    radial-gradient(900px 700px at 90% 10%, rgba(255,122,198,.18), transparent 45%),
+                    var(--bg);
+        color: var(--text);
+      }
+
+      .wrap { max-width: 960px; margin: 48px auto; padding: 0 16px; }
+      header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0.2px; }
+      header p { margin: 0 0 20px; color: var(--muted); }
+
+      .card {
+        background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        backdrop-filter: blur(8px);
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255,255,255,.03);
+        overflow-x: auto;
+      }
+      .tab {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: 150ms ease;
+      }
+      .tab:hover { color: var(--text); background: rgba(255,255,255,.04); }
+      .tab[aria-selected="true"] {
+        color: var(--text);
+        border-color: rgba(122,162,255,.55);
+        background: rgba(122,162,255,.12);
+        box-shadow: 0 0 0 3px rgba(122,162,255,.12) inset;
+      }
+
+      /* Panels */
+      .panel {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        background: rgba(0,0,0,.12);
+      }
+      .panel[hidden] { display: none; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .tile {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        background: rgba(255,255,255,.03);
+      }
+      .tile h3 { margin: 0 0 6px; font-size: 14px; }
+      .tile p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>My Tabbed Website</h1>
+        <p>Click a tab (or use ← / →) to switch sections.</p>
+      </header>
+
+      <main class="card">
+        <nav class="tabs" role="tablist" aria-label="Site sections">
+          <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" tabindex="0">
+            Home
+          </button>
+          <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">
+            About
+          </button>
+          <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">
+            Projects
+          </button>
+          <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">
+            Contact
+          </button>
+        </nav>
+
+        <section class="panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+          <h2>Home</h2>
+          <p style="color: var(--muted); margin-top: 6px;">
+            This is the home tab. Put your welcome text here.
+          </p>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+          <h2>About</h2>
+          <p style="color: var(--muted); margin-top: 6px;">
+            Share what this site is about. Tabs make it feel like multiple pages.
+          </p>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" hidden>
+          <h2>Projects</h2>
+          <p style="color: var(--muted); margin-top: 6px;">A simple grid of “project cards”:</p>
+          <div class="grid">
+            <div class="tile">
+              <h3>Project One</h3>
+              <p>Short description goes here.</p>
+            </div>
+            <div class="tile">
+              <h3>Project Two</h3>
+              <p>Short description goes here.</p>
+            </div>
+            <div class="tile">
+              <h3>Project Three</h3>
+              <p>Short description goes here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <h2>Contact</h2>
+          <p style="color: var(--muted); margin-top: 6px;">
+            Add your email, socials, or a form here.
+          </p>
+          <form onsubmit="event.preventDefault(); alert('Form submitted (demo)!');" style="margin-top: 10px;">
+            <label style="display:block; font-weight:600; margin-bottom:6px;">Message</label>
+            <textarea
+              rows="4"
+              style="width:100%; border-radius:12px; border:1px solid var(--border); padding:10px; background:rgba(255,255,255,.03); color:var(--text);"
+              placeholder="Type something..."
+            ></textarea>
+            <button
+              type="submit"
+              style="margin-top:10px; padding:10px 14px; border-radius:12px; border:1px solid rgba(122,162,255,.55); background:rgba(122,162,255,.12); color:var(--text); font-weight:700; cursor:pointer;"
+            >
+              Send
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab, { focus = true } = {}) {
+        // Update tabs
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", String(selected));
+          t.tabIndex = selected ? 0 : -1;
+        });
+
+        // Update panels
+        panels.forEach((p) => {
+          p.hidden = p.id !== tab.getAttribute("aria-controls");
+        });
+
+        // Optional focus
+        if (focus) tab.focus();
+
+        // Update URL hash so refresh keeps the tab
+        history.replaceState(null, "", "#" + tab.id);
+      }
+
+      // Click behavior
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => activateTab(tab));
+      });
+
+      // Keyboard behavior (left/right, home/end)
+      document.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+        const currentIndex = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+        let nextIndex = currentIndex;
+
+        if (e.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIndex = 0;
+        else if (e.key === "End") nextIndex = tabs.length - 1;
+        else return;
+
+        e.preventDefault();
+        activateTab(tabs[nextIndex]);
+      });
+
+      // Load tab from URL hash if present
+      const fromHash = tabs.find((t) => "#" + t.id === location.hash);
+      if (fromHash) activateTab(fromHash, { focus: false });
+    </script>
+  </body>
+</html>
